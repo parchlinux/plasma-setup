@@ -26,6 +26,9 @@ kpackage_install_package(prepare org.kde.plasmasetup.prepare packages plasma)
 add_subdirectory(time)
 kpackage_install_package(time org.kde.plasmasetup.time packages plasma)
 
+add_subdirectory(apps)
+kpackage_install_package(apps org.kde.plasmasetup.apps packages plasma)
+
 add_subdirectory(wifi)
 kpackage_install_package(wifi org.kde.plasmasetup.wifi packages plasma)
 
@@ -34,6 +37,8 @@ kpackage_install_package(wifi org.kde.plasmasetup.wifi packages plasma)
 
 # Helper utilities should be kept separate from the KPackage modules, otherwise
 # kpackage_install_package() will include all of the uncompiled source files.
+add_subdirectory(appsutil)
+add_subdirectory(bootcutil)
 add_subdirectory(hostnameutil)
 add_subdirectory(languageutil)
 add_subdirectory(prepareutil)

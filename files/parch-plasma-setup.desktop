@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Parch Plasma Setup
+Name[fa]=راه‌اندازی اولیه پرچ پلاسمای
+Comment=Parch Linux Out-of-Box Initial Setup Wizard
+Exec=/usr/bin/plasma-setup
+Icon=parch-logo
+Terminal=false
+Categories=Qt;KDE;System;
+X-KDE-autostart-phase=2
+NoDisplay=false

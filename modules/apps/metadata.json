@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KDE/PlasmaSetup",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "info@parchlinux.com",
+                "Name": "Parch Linux Team"
+            }
+        ],
+        "Description": "Choose and install curated applications via Flatpak",
+        "Id": "org.kde.plasmasetup.apps",
+        "License": "GPL-2.0-or-later",
+        "Name": "Applications"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmasetup",
+    "X-KDE-Weight": 160
+}

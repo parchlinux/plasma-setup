@@ -16,6 +16,10 @@
 #include <QQuickStyle>
 #include <QUrl>
 
+#include <QDir>
+#include <QFile>
+#include <QStandardPaths>
+
 #include "../plasma-setup-version.h"
 #include "initialstartutil.h"
 
@@ -42,6 +46,7 @@ int main(int argc, char *argv[])
 
     QCommandLineParser parser;
     parser.addOption(QCommandLineOption(QStringLiteral("remove-autologin"), i18n("Remove the Plasma Setup autologin configuration.")));
+    parser.addOption(QCommandLineOption(QStringLiteral("force"), i18n("Force running Plasma Setup even if setup has already been completed.")));
     about.setupCommandLine(&parser);
     parser.process(app);
     about.processCommandLine(&parser);
@@ -50,6 +55,15 @@ int main(int argc, char *argv[])
         InitialStartUtil util;
         util.disablePlasmaSetupAutologin();
         return 0;
+    }
+
+    // Check if Parch setup was already completed for current user
+    if (!parser.isSet(QStringLiteral("force")) && !qEnvironmentVariableIntValue("PLASMA_SETUP_FORCE")) {
+        const QString userConfigDir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation);
+        const QString parchmentStateFile = userConfigDir + QStringLiteral("/parch/plasma-setup-complete");
+        if (QFile::exists(parchmentStateFile) && !InitialStartUtil::runningAsPlasmaSetupUser()) {
+            return 0;
+        }
     }
 
     KLocalization::setupLocalizedContext(&engine);

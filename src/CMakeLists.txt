@@ -71,4 +71,5 @@ target_include_directories(plasma-setup PRIVATE
     ${CMAKE_BINARY_DIR} # Allow include of config-plasma-setup.h
 )
 
+install(TARGETS plasma-setup RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(TARGETS plasma-setup RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})

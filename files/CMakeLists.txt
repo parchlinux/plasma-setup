@@ -36,6 +36,11 @@ install(
 )
 
 install(
+    FILES "parch-plasma-setup.desktop"
+    DESTINATION ${KDE_INSTALL_AUTOSTARTDIR}
+)
+
+install(
     FILES plasmasetuprc
     DESTINATION ${KDE_INSTALL_FULL_CONFDIR}
 )

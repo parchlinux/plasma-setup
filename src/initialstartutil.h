@@ -81,6 +81,11 @@ private:
     void createCompletionFlag();
 
     /**
+     * Applies Parch Linux look-and-feel (Damavand wallpaper, kickoff icon, theme).
+     */
+    void applyParchConfigurations();
+
+    /**
      * Creates an autostart hook for the new user to cleanup the initial setup configuration.
      */
     void createNewUserAutostartHook();

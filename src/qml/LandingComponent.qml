@@ -50,6 +50,19 @@ Item {
         readonly property bool isLandscape: width >= height
 
         source: {
+            const damavandCandidates = [
+                "wallpapers/damavand/home/sohi/parch/art/artwork-parch/Wallpaper/build/parch-wallpapers/src/arts/Wallpaper/damavand/damavand-1.jpg",
+                "wallpapers/damavand/damavand-1.jpg",
+                "wallpapers/damavand.png",
+                "wallpapers/Damavand/contents/images/5120x2880.png"
+            ];
+            for (let i = 0; i < damavandCandidates.length; i++) {
+                const found = StandardPaths.locate(StandardPaths.GenericDataLocation, damavandCandidates[i]);
+                if (found) {
+                    return found;
+                }
+            }
+
             const landscapeFile = "5120x2880.png";
             const portraitFile  = "1440x2960.png";
 
